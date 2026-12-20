@@ -1,4 +1,9 @@
 [[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "5d5c480"
+hash = "88e56a64b7ce7c4314427452343fef17"
+
+[[plugin.deps]]
 use = "boydaihungst/mediainfo"
 rev = "f1cec0b"
 hash = "3dece6f30d75e80782c9851e5016dcf"
@@ -77,3 +82,8 @@ hash = "40136c9a02e166067a36d9ad618887f2"
 use = "yazi-rs/flavors:catppuccin-mocha"
 rev = "1183892"
 hash = "ce320f877fe709b189433941aba747c4"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-latte"
+rev = "1183892"
+hash = "273ee53369ccfbf7feb9b0c65e387ed8"

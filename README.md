@@ -6,6 +6,13 @@
 - 面向用户：中文用户
 - 特点：快捷键说明全中文、插件齐全、修复了默认配置里的键位冲突
 
+本机保留的原有设置：
+- 编辑器：Helix（`hx %s`）。
+- `g e`：进入光标选中的目录并退出，保留 `--cwd-file` 行为。
+- 保留原有 `git` 插件注册项及本地 `cd-hover-quit` 插件。
+- 原配置备份：`~/.config/yazi.backup-20261029-142112`。
+- 大写 `U` 的上游强制更新会覆盖这些本机设置。
+
 ---
 
 ## 一、插件与功能
@@ -27,7 +34,7 @@
 | `starship` | 顶部渲染 starship 提示符 | 依赖 `starship` |
 | `simple-status` | 精简底部状态栏 | 启动即生效 |
 
-> `package.toml` 锁定 14 个插件与 2 个现成主题（`dracula`、`catppuccin-mocha`），
+> `package.toml` 锁定 14 个插件与 3 个现成主题（`dracula`、`catppuccin-mocha`、`catppuccin-latte`），
 > 全部由 `ya pkg install` 自动安装，无需任何手动步骤。
 
 ---
@@ -92,11 +99,12 @@
 
 ## 三、主题换肤
 
-配置里备了两个上游主题包（flavor），都在 `package.toml` 的 `[[flavor.deps]]` 中，
+配置里备了三个上游主题包（flavor），都在 `package.toml` 的 `[[flavor.deps]]` 中，
 `ya pkg install` 时自动下载到 `flavors/`：
 
 | flavor | 风格 |
 | :--- | :--- |
+| `catppuccin-latte` | 当前使用，Catppuccin 浅色版，浅底深字 |
 | `catppuccin-mocha` | Catppuccin 深色版，柔和粉紫、低饱和，长时间看不刺眼 |
 | `dracula` | Dracula 经典配色，紫底 + 青/粉/黄高对比，辨识度高 |
 
@@ -106,11 +114,11 @@
 
 ```toml
 [flavor]
-dark = "dracula"
-light = "dracula"
+dark = "catppuccin-latte"
+light = "catppuccin-latte"
 ```
 
-换另一个就把名字改成 `catppuccin-mocha`，然后重开 Yazi 生效。
+当前深浅终端模式均使用 Latte。换其他主题就将两处名字改成表中的主题名，然后重开 Yazi 生效。
 
 > 关键点：`theme.toml` 的优先级**高于** flavor。只要文件里还留着 `[mgr]`、`[status]`、
 > `[filetype]` 之类的配色段，它们就会把主题包的颜色盖回去，等于换肤没生效。
@@ -118,10 +126,10 @@ light = "dracula"
 
 ### 恢复手写主题
 
-仓库历史里保存着完整的手写 Material 风格深色主题（282 行），执行：
+切换 Latte 前的手写主题保存在 `theme.toml.before-latte.bak`，恢复时执行：
 
 ```bash
-git checkout theme.toml
+cp theme.toml.before-latte.bak theme.toml
 ```
 
 临时试主题的话，建议先把现有文件挪走（`mv theme.toml theme.toml.bak`）再写新的，
