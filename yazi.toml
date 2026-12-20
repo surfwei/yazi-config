@@ -8,6 +8,13 @@ linemode = "btime"
 show_hidden = true
 show_symlink = true
 
+[opener]
+edit = [{ run = "hx %s", block = true, for = "unix" }]
+sc-im = [{ run = "sc-im %s", block = true, for = "unix" }]
+
+[open]
+prepend_rules = [{ url = "*.{csv,xls,xlsx}", use = "sc-im" }]
+
 [preview]
 wrap = "yes"
 image_filter = "lanczos3"
