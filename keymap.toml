@@ -24,6 +24,7 @@ keymap = [
   { on = [ "g", "l" ], run = "cd ~/.local/", desc = "~/.local 目录" },
   { on = [ "g", "<Space>" ], run = "cd --interactive", desc = "交互式目录" },
   { on = [ "g", "f" ], run = "follow", desc = "符号链接" },
+  { on = [ "g", "e" ], run = "plugin cd-hover-quit", desc = "进入选中目录并退出" },
 
 
   # =======================
